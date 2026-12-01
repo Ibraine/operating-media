@@ -1,18 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X, ZoomIn, ZoomOut, ShieldAlert, Lock, Loader2 } from 'lucide-react';
+import { X, ZoomIn, ZoomOut, ShieldAlert, Lock } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js';
 
 const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
   const containerRef = useRef(null);
+  const viewportRef = useRef(null);
   const [numPages, setNumPages] = useState(0);
   const [scale, setScale] = useState(inline ? 1 : 1.25);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [isShielded, setIsShielded] = useState(false);
 
-  // Lock body scroll (modal mode only) & block keyboard shortcuts / focus loss
+  // Lock body scroll (modal mode only) & handle Escape / download-print shortcuts
   useEffect(() => {
     if (!note) return;
 
@@ -26,40 +25,26 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
         onClose();
         return;
       }
-      if (e.key === 'PrintScreen') {
-        e.preventDefault();
-        setIsShielded(true);
-        return;
-      }
       if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'c', 'u', 'a'].includes(e.key.toLowerCase())) {
         e.preventDefault();
         e.stopPropagation();
       }
-      if ((e.metaKey || e.ctrlKey) && e.shiftKey && ['s', '3', '4', '5', 'i'].includes(e.key.toLowerCase())) {
-        e.preventDefault();
-        setIsShielded(true);
-      }
-    };
-
-    const handleBlur = () => setIsShielded(true);
-    const handleFocus = () => setIsShielded(false);
-    const handleVisibility = () => {
-      setIsShielded(document.hidden);
     };
 
     window.addEventListener('keydown', handleKeyDown, true);
-    window.addEventListener('blur', handleBlur);
-    window.addEventListener('focus', handleFocus);
-    document.addEventListener('visibilitychange', handleVisibility);
 
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown, true);
-      window.removeEventListener('blur', handleBlur);
-      window.removeEventListener('focus', handleFocus);
-      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, [note, onClose, inline]);
+
+  // Reset inner preview scroll position when switching notes
+  useEffect(() => {
+    if (viewportRef.current) {
+      viewportRef.current.scrollTop = 0;
+    }
+  }, [note?.id, note?.fileUrl]);
 
   // Load and render PDF pages to protected canvases
   useEffect(() => {
@@ -70,7 +55,6 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
     let loadingTask = null;
 
     const renderPdf = async () => {
-      setLoading(true);
       setError('');
       try {
         loadingTask = pdfjsLib.getDocument({
@@ -85,7 +69,7 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
         if (!container) return;
         container.innerHTML = '';
 
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         const containerWidth = container.clientWidth ? container.clientWidth - 24 : 800;
 
         for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum += 1) {
@@ -94,7 +78,7 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
           const baseViewport = page.getViewport({ scale: 1 });
           const fitToWidthScale = containerWidth / baseViewport.width;
           const fitScale = inline
-            ? Math.max(fitToWidthScale * scale, 1.5)
+            ? Math.min(Math.max(fitToWidthScale * scale, 1.25), 1.8)
             : Math.min(scale, fitToWidthScale);
           const finalScale = Math.max(fitScale, 0.7);
           const viewport = page.getViewport({ scale: finalScale });
@@ -138,11 +122,9 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
           pageWrapper.appendChild(blocker);
           container.appendChild(pageWrapper);
         }
-        setLoading(false);
       } catch (err) {
         if (!cancelled) {
           setError('Unable to load protected document. Please try again.');
-          setLoading(false);
           console.error(err);
         }
       }
@@ -235,15 +217,16 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
 
       {/* Document Viewport */}
       <div
+        ref={viewportRef}
         className={`relative px-2 sm:px-5 py-6 overflow-y-auto ${
           inline ? 'max-h-[85vh] bg-slate-50' : 'flex-1 bg-slate-900'
         }`}
       >
         {/* Note Overview Banner Inside Reader */}
         <div
-          className={`max-w-4xl mx-auto mb-6 p-5 sm:p-6 rounded-2xl border shadow-sm transition-opacity duration-150 ${
+          className={`max-w-4xl mx-auto mb-6 p-5 sm:p-6 rounded-2xl border shadow-sm ${
             inline ? 'bg-white border-gray-200 text-[#0f172a]' : 'bg-[#0f172a] border-white/10 text-white shadow-lg'
-          } ${isShielded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+          }`}
         >
           <span
             className={`inline-block text-xs font-bold uppercase tracking-wider mb-1.5 ${
@@ -267,15 +250,6 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
           )}
         </div>
 
-        {loading && (
-          <div className={`flex flex-col items-center justify-center py-20 gap-3 ${inline ? 'text-[#0f172a]' : 'text-white'}`}>
-            <Loader2 className="w-8 h-8 text-[#ECAB00] animate-spin" />
-            <p className={`text-sm font-semibold ${inline ? 'text-gray-600' : 'text-gray-300'}`}>
-              Loading protected notes...
-            </p>
-          </div>
-        )}
-
         {error && (
           <div
             className={`max-w-md mx-auto my-16 p-6 rounded-2xl border text-center ${
@@ -289,9 +263,7 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
 
         <div
           ref={containerRef}
-          className={`${inline ? 'w-full' : 'max-w-4xl'} mx-auto transition-opacity duration-150 ${
-            isShielded ? 'opacity-0 pointer-events-none' : 'opacity-100'
-          }`}
+          className={`${inline ? 'w-full' : 'max-w-4xl'} mx-auto`}
         />
       </div>
     </div>

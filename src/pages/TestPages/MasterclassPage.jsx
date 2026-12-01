@@ -43,7 +43,9 @@ function FadeUp({ children, delay = 0, className = '' }) {
 
 const MasterclassPage = () => {
   const { noteId } = useParams();
-  const [selectedNoteId, setSelectedNoteId] = useState(() => noteId || null);
+  const [selectedNoteId, setSelectedNoteId] = useState(
+    () => noteId || MASTERCLASS_NOTES[0]?.id || null
+  );
   const activeNote = selectedNoteId
     ? MASTERCLASS_NOTES.find((item) => item.id === selectedNoteId) || null
     : null;
@@ -54,7 +56,7 @@ const MasterclassPage = () => {
   const handleOpenNote = (note) => {
     setSelectedNoteId(note.id);
     setTimeout(() => {
-      document.getElementById('masterclass-notes')?.scrollIntoView({
+      document.getElementById('note-preview-window')?.scrollIntoView({
         behavior: 'smooth',
         block: 'start',
       });
@@ -314,7 +316,7 @@ const MasterclassPage = () => {
                 </div>
 
                 {activeNote && (
-                  <div className="mt-8">
+                  <div id="note-preview-window" className="mt-8 scroll-mt-24">
                     <ProtectedPdfModal note={activeNote} onClose={handleCloseNote} inline />
                   </div>
                 )}
