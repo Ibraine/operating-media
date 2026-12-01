@@ -7,9 +7,6 @@ const MotionDiv = motion.div;
 
 const navItems = [
   { label: 'AI Content & Marketing', to: '/ai-content-creation-and-marketing-masterclass/' },
-  { label: 'Test 2', to: '/test-2' },
-  { label: 'Test 3', to: '/test-3' },
-  { label: 'Test 4', to: '/test-4' },
 ];
 
 const TestHeader = () => {

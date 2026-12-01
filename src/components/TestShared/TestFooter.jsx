@@ -1,14 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Globe } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 
 const MASTERCLASS_LINKS = [
   { label: 'AI Content & Marketing', to: '/ai-content-creation-and-marketing-masterclass/' },
-  { label: 'Test 2', to: '/test-2' },
-  { label: 'Test 3', to: '/test-3' },
-  { label: 'Test 4', to: '/test-4' },
 ];
 
 const SOCIAL_LINKS = [
@@ -72,11 +69,8 @@ const TestFooter = () => {
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="group inline-flex items-center gap-2.5 text-sm font-semibold text-gray-300 hover:text-white transition-colors"
+                    className="inline-flex items-center text-sm font-semibold text-gray-300 hover:text-white transition-colors"
                   >
-                    <span className="w-5 h-5 rounded-md border border-white/15 bg-white/5 group-hover:bg-[#ECAB00] group-hover:border-[#ECAB00] group-hover:text-[#0f172a] flex items-center justify-center transition-colors">
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </span>
                     <span>{item.label}</span>
                   </Link>
                 </li>
