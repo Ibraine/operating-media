@@ -39,7 +39,6 @@ import {
   VIRAL_STRATEGIES,
   COMPLIANCE_PRINCIPLES,
   PRACTICAL_TOOLKIT,
-  INSTITUTE_METRICS,
   MASTERCLASS_FAQS,
 } from './testOneData';
 
@@ -888,25 +887,6 @@ const TestOnePage = () => {
             <p className="mt-4 text-[15px] sm:text-[17px] text-gray-600 font-medium leading-relaxed">
               Operating Media brings industry-oriented digital marketing education, practical training and expert-led learning together. With a focus on real-world skills, the institute helps learners understand modern digital platforms, content strategies and AI-powered marketing workflows.
             </p>
-
-            <div className="mt-7">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gray-400 mb-3">
-                Operating Media Institute-Wide Track Record
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {INSTITUTE_METRICS.map((metric) => (
-                  <div
-                    key={metric.label}
-                    className="p-4 rounded-xl bg-[#0f172a] text-center shadow-sm hover:-translate-y-1 transition-transform"
-                  >
-                    <div className="text-lg sm:text-xl font-black text-[#ECAB00]">{metric.value}</div>
-                    <div className="text-[11px] font-semibold text-gray-300 mt-0.5">
-                      {metric.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </FadeUp>
         </div>
       </section>
