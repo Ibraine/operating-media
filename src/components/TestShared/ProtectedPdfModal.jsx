@@ -2,10 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X, ZoomIn, ZoomOut, ShieldAlert, Lock, Loader2 } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-  'pdfjs-dist/build/pdf.worker.min.mjs',
-  import.meta.url
-).toString();
+pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js';
 
 const ProtectedPdfModal = ({ note, onClose }) => {
   const containerRef = useRef(null);
