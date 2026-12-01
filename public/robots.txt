@@ -1,4 +1,10 @@
 User-agent: *
+Disallow: /ai-content-creation-and-marketing
+Disallow: /test
+Disallow: /test-1
+Disallow: /test-2
+Disallow: /test-3
+Disallow: /test-4
 Allow: /
 
 # Sitemap

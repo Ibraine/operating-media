@@ -11,6 +11,7 @@
 @theme {
   --font-satoshi: "Satoshi", sans-serif;
   --font-poppins: "Poppins", sans-serif;
+  --font-lora: "Lora", serif;
 
   /* Brand colors — STRICT per Master Prompt */
   --color-brand-orange: #ECAB00;
@@ -179,4 +180,12 @@ h6 {
   .card-brand {
     @apply bg-brand-orange p-8 text-white shadow-2xl transition-transform hover:-translate-y-1;
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
