@@ -27,7 +27,7 @@ export const MASTERCLASS_NOTES = [
       'Provided as a regulatory reference for Mutual Fund Distributors. Use this guide to verify ARN disclosures, educational framing, and compliant CTAs before publishing.',
     extendedDescription:
       'Keep this checklist beside you before posting Reels, carousels, WhatsApp statuses, or paid ads about mutual funds and SIPs. It outlines responsible educational wording, mandatory ARN visibility principles, avoiding guaranteed-return claims, and ensuring every piece of digital communication builds trust safely.',
-    fileUrl: '/ai-marketing/notes/SEBI and AMFI Social Media Rules for MFD.pdf',
+    fileUrl: '/ai-marketing/notes/SEBI & AMFI Rules for MFDs on Social Media.pdf',
   },
   {
     id: 'google-flow',
@@ -37,7 +37,7 @@ export const MASTERCLASS_NOTES = [
       'Provided to help you turn written scripts into AI-generated video scenes. Use this walkthrough to structure prompts, visual cues, and scene transitions inside Google Flow.',
     extendedDescription:
       'Designed for busy financial professionals who want studio-quality visual storytelling without complex editing timelines. Follow the step-by-step instructions to convert short educational scripts into cohesive video clips, maintain visual consistency across scenes, and export B-roll or presenter clips ready for Reels and YouTube Shorts.',
-    fileUrl: '/ai-marketing/notes/Step by Step Google Flow Scene Generator.pdf',
+    fileUrl: '/ai-marketing/notes/Step_by_Step_Google_Flow_Scene_Generator.pdf',
   },
   {
     id: 'psychology-virality',
@@ -57,7 +57,7 @@ export const MASTERCLASS_NOTES = [
       'Provided to help you design high-click visuals using AI image prompts. Use these ready-made templates to generate clean, trustworthy thumbnails for YouTube and Reels.',
     extendedDescription:
       'A strong thumbnail decides whether an investor clicks your educational video or scrolls past it. Copy and customize these structured prompt formulas with your topic, facial expression, and brand colours to produce crisp, high-contrast thumbnails in minutes without needing advanced Photoshop skills.',
-    fileUrl: '/ai-marketing/notes/Thumbnail Generation Prompt.pdf',
+    fileUrl: '/ai-marketing/notes/Thumbnail_Generation_Prompt.pdf',
   },
 ];
 
