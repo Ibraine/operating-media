@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop/ScrollToTop'; // 
 import TopHeader from './components/TopHeader/TopHeader';
 import Navbar from './components/Navbar/Navbar';
@@ -32,15 +32,26 @@ import SearchEngineOptimization from './pages/SearchEngineOptimization/SearchEng
 import CorporateTraining from './pages/CorporateTraining/CorporateTraining.jsx'
 import TermsConditions from './pages/TermsConditions/TermsConditions.jsx';
 
+// Isolated Co-Branded Test Review Pages (Operating Media × Groww Mutual Fund)
+import TestOnePage from './pages/TestPages/TestOnePage.jsx';
+import TestTwoPage from './pages/TestPages/TestTwoPage.jsx';
+import TestThreePage from './pages/TestPages/TestThreePage.jsx';
+import TestFourPage from './pages/TestPages/TestFourPage.jsx';
+
 
 
 
 function App() {
+  const location = useLocation();
+  const isTestRoute =
+    location.pathname.startsWith('/test') ||
+    location.pathname.startsWith('/ai-content-creation-and-marketing');
+
   return (
     <div className="min-h-screen">
       <ScrollToTop />
       {/* <TopHeader/> */}
-      <Navbar />
+      {!isTestRoute && <Navbar />}
       <Routes>
         <Route path="/" element={<Homepage />} />
 
@@ -75,14 +86,32 @@ function App() {
         <Route path="/corporate-training/" element={<CorporateTraining />} />
         <Route path="/terms-and-conditions/" element={<TermsConditions />} />
 
+        {/* Isolated & Noindexed Co-Branded Masterclass & Test Routes */}
+        <Route path="/ai-content-creation-and-marketing-masterclass/" element={<TestOnePage />} />
+        <Route path="/ai-content-creation-and-marketing-masterclass" element={<TestOnePage />} />
+        <Route path="/ai-content-creation-and-marketing-masterclass/notes/:noteId" element={<TestOnePage />} />
+        <Route path="/ai-content-creation-and-marketing-masterclass/notes/:noteId/" element={<TestOnePage />} />
+        <Route path="/ai-content-creation-and-marketing/" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
+        <Route path="/ai-content-creation-and-marketing" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
+        <Route path="/test" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
+        <Route path="/test/" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
+        <Route path="/test-1" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
+        <Route path="/test-1/" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
+        <Route path="/test-2" element={<TestTwoPage />} />
+        <Route path="/test-2/" element={<TestTwoPage />} />
+        <Route path="/test-3" element={<TestThreePage />} />
+        <Route path="/test-3/" element={<TestThreePage />} />
+        <Route path="/test-4" element={<TestFourPage />} />
+        <Route path="/test-4/" element={<TestFourPage />} />
+
         {/* Redirects for legacy location URLs */}
         <Route path="/digital-marketing-courses-in-:slug/" element={<Navigate to="/courses/masters-program-in-digital-marketing/" replace />} />
         <Route path="/digital-marketing-courses-in-:slug" element={<Navigate to="/courses/masters-program-in-digital-marketing/" replace />} />
 
       </Routes>
-      <Footer />
-      <FloatingButtons />
-      <BrochureModal />
+      {!isTestRoute && <Footer />}
+      {!isTestRoute && <FloatingButtons />}
+      {!isTestRoute && <BrochureModal />}
     </div>
   );
 }
