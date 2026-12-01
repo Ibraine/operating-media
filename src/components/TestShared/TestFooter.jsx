@@ -59,8 +59,8 @@ const TestFooter = () => {
             </a>
           </div>
 
-          {/* Column 2: Middle Masterclass List (All 4 URLs) */}
-          <div className="md:col-span-4">
+          {/* Column 2: Masterclass List */}
+          <div className="md:col-span-2">
             <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#ECAB00] mb-4">
               Masterclasses
             </h3>
@@ -78,7 +78,27 @@ const TestFooter = () => {
             </ul>
           </div>
 
-          {/* Column 3: Connect With Operating Media (Social Links) */}
+          {/* Column 3: Review Us On Google */}
+          <div className="md:col-span-2 flex flex-col items-center text-center space-y-4">
+            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#ECAB00]">
+              Review Us On :
+            </h3>
+            <a
+              href="https://g.page/r/Cfv9pJ5FGfbAEBM/review"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Review Operating Media on Google"
+              className="inline-flex items-center justify-center rounded-full bg-white p-0.5 shadow-md hover:scale-105 transition-transform duration-300"
+            >
+              <img
+                src="/images/review-us-on-google.png"
+                alt="Review us on Google"
+                className="w-16 h-16 sm:w-20 sm:h-20 object-contain rounded-full"
+              />
+            </a>
+          </div>
+
+          {/* Column 4: Connect With Operating Media (Social Links) */}
           <div className="md:col-span-3 space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#ECAB00]">
               Connect With Us
