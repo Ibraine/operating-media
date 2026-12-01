@@ -102,6 +102,14 @@ const TestFooter = () => {
             </p>
           </div>
         </div>
+
+        {/* Bottom Copyright Bar */}
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
+          <p>&copy; {new Date().getFullYear()} Operating Media. All rights reserved.</p>
+          <p className="text-center sm:text-right">
+            Digital Marketing &amp; AI Training Institute &bull; Mumbai
+          </p>
+        </div>
       </div>
     </footer>
   );
