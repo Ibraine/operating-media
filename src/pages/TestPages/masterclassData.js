@@ -1,3 +1,115 @@
+export const MASTERCLASS_HERO = {
+  pageTitle: 'AI Content Creation & Marketing Masterclass',
+  badge: 'AI Content Creation & Marketing Masterclass',
+  headingPrefix: 'Turn Your Financial Expertise Into a',
+  headingHighlight: 'Digital Presence.',
+  description:
+    'Explore the official Masterclass notes, AI video & thumbnail prompt guides, and SEBI/AMFI social media checklists below — built to help you create consistent, compliant content with confidence.',
+  audience:
+    'Curated for Mutual Fund Distributors, financial professionals & aspiring finance creators.',
+  image: '/ai-marketing/hero.jfif',
+  imageAlt: 'One professional creating an entire digital content ecosystem',
+};
+
+export const MASTERCLASS_HERO_FLOATERS = [
+  {
+    id: 'content-calendar',
+    noteId: 'mfd-calendar',
+    variant: 'profile-chips',
+    avatarText: 'MFD',
+    title: 'Content Calendar',
+    subtitle: 'Weekly Posting Plan',
+    chips: [
+      { label: 'Who', className: 'bg-[#fcfaf2] text-[#0f172a]' },
+      { label: 'SIP', className: 'bg-[#00D09C]/15 text-emerald-800' },
+      { label: 'Myths', className: 'bg-blue-50 text-[#2563eb]' },
+    ],
+    positionClass: 'top-2 left-0 w-[195px]',
+    cardClass: 'bg-white/95 border-gray-100 shadow-[0_18px_36px_-10px_rgba(15,23,42,0.16)]',
+    animateY: [-5, 5, -5],
+    duration: 5,
+    mobileClass: 'bg-white border border-gray-200 text-[#0f172a]',
+  },
+  {
+    id: 'google-flow-ai',
+    noteId: 'google-flow',
+    variant: 'dark-badge',
+    badge: 'Google Flow AI',
+    iconName: 'UserSquare2',
+    title: 'AI Scene & Avatar',
+    subtitle: 'Script → video clips ready',
+    positionClass: 'top-0 right-0 w-[195px]',
+    cardClass: 'bg-[#0f172a]/95 border-white/15 text-white shadow-[0_18px_36px_-10px_rgba(15,23,42,0.3)]',
+    animateY: [5, -5, 5],
+    duration: 5.8,
+    mobileClass: 'bg-[#0f172a] text-[#00D09C]',
+    mobileLabel: 'Google Flow AI',
+  },
+  {
+    id: 'virality-hooks',
+    noteId: 'psychology-virality',
+    variant: 'dark-preview',
+    title: 'Virality Hooks',
+    iconName: 'Video',
+    previewLeft: '“3 SIP Mistakes”',
+    previewRight: 'Save',
+    positionClass: 'top-1/2 -translate-y-1/2 -left-2 w-[195px]',
+    cardClass: 'bg-[#0f172a]/95 border-white/15 text-white shadow-[0_18px_36px_-10px_rgba(15,23,42,0.3)]',
+    animateY: [-4, 4, -4],
+    duration: 6.2,
+    mobileClass: 'bg-[#0f172a] text-white',
+  },
+  {
+    id: 'sebi-amfi-rules',
+    noteId: 'sebi-amfi-rules',
+    variant: 'light-chips',
+    title: 'SEBI & AMFI Rules',
+    iconName: 'CalendarDays',
+    chips: [
+      { label: 'ARN', className: 'bg-[#fcfaf2] text-[#0f172a]' },
+      { label: 'Edu', className: 'bg-[#00D09C]/15 text-emerald-800' },
+      { label: 'Safe', className: 'bg-[#0f172a] text-[#ECAB00]' },
+    ],
+    positionClass: 'top-[44%] -translate-y-1/2 -right-2 w-[200px]',
+    cardClass: 'bg-white/95 border-gray-100 shadow-[0_18px_36px_-10px_rgba(15,23,42,0.16)]',
+    animateY: [4, -4, 4],
+    duration: 5.4,
+    mobileClass: 'bg-white border border-gray-200 text-[#0f172a]',
+  },
+  {
+    id: 'thumbnail-prompts',
+    noteId: 'thumbnail-prompt',
+    variant: 'light-quote',
+    title: 'Thumbnail Prompts',
+    badge: 'AI Design',
+    quote: '“High-contrast finance thumbnails in minutes...”',
+    positionClass: 'bottom-2 left-0 w-[205px]',
+    cardClass: 'bg-white/95 border-gray-100 shadow-[0_18px_36px_-10px_rgba(15,23,42,0.16)]',
+    animateY: [-3, 5, -3],
+    duration: 6,
+    mobileClass: 'bg-white border border-gray-200 text-[#0f172a]',
+  },
+  {
+    id: 'masterclass-notes',
+    scrollTo: 'masterclass-notes',
+    variant: 'dark-terminal',
+    title: 'Masterclass Notes',
+    iconName: 'Terminal',
+    terminalText: '> 8 PDF guides & prompts',
+    positionClass: 'bottom-0 right-0 w-[205px]',
+    cardClass: 'bg-[#0f172a]/95 border-[#ECAB00]/40 text-white shadow-[0_18px_36px_-10px_rgba(15,23,42,0.3)]',
+    animateY: [5, -3, 5],
+    duration: 5.2,
+    mobileClass: 'bg-[#0f172a] text-[#ECAB00]',
+  },
+];
+
+export const MASTERCLASS_NOTES_SECTION = {
+  heading: 'AI Content & Marketing — Notes & Reference Guides',
+  subtitle: 'Click any guide below to read it right here without leaving the page',
+  ctaLabel: 'Open Notes',
+};
+
 export const STICKY_NAV_ITEMS = [
   { label: 'Overview', href: '#overview' },
   { label: "What You'll Learn", href: '#achieve' },
@@ -58,6 +170,36 @@ export const MASTERCLASS_NOTES = [
     extendedDescription:
       'A strong thumbnail decides whether an investor clicks your educational video or scrolls past it. Copy and customize these structured prompt formulas with your topic, facial expression, and brand colours to produce crisp, high-contrast thumbnails in minutes without needing advanced Photoshop skills.',
     fileUrl: '/ai-marketing/notes/Thumbnail_Generation_Prompt.pdf',
+  },
+  {
+    id: 'ai-avatar-gemini',
+    title: 'How to Create an AI Avatar in Google Gemini App',
+    tag: 'AI Avatar Guide',
+    description:
+      'Step-by-step walkthrough to create a consistent, realistic AI presenter avatar in the Google Gemini App for educational finance videos.',
+    extendedDescription:
+      'Learn how to craft your personal AI presenter using Google Gemini so you can produce clear, trustworthy educational reels and explainer clips without setting up cameras or studio lighting every time.',
+    fileUrl: '/ai-marketing/notes/How to Create an AI Avatar in Google Gemini App.pdf',
+  },
+  {
+    id: 'mfd-social-presence',
+    title: 'MFDs with Social Media Presence',
+    tag: 'Case Studies',
+    description:
+      'Curated examples of Mutual Fund Distributors actively building visibility, trust, and investor education across digital platforms.',
+    extendedDescription:
+      'Explore how practicing Mutual Fund Distributors position their digital office, structure educational series, and stay consistent online so you can model proven formats for your own practice.',
+    fileUrl: '/ai-marketing/notes/MFDs with Social Media Presence.pdf',
+  },
+  {
+    id: 'verified-mfds-list',
+    title: 'Verified MFDs Social Media List',
+    tag: 'Reference Directory',
+    description:
+      'Directory of verified Mutual Fund Distributor social profiles to study real-world branding, bios, and educational content styles.',
+    extendedDescription:
+      'Use this reference list to benchmark bio clarity, content formats, compliance-friendly hooks, and posting cadence from verified MFDs across Instagram, YouTube, and LinkedIn.',
+    fileUrl: '/ai-marketing/notes/Verified MFDs Social Media List.pdf',
   },
 ];
 

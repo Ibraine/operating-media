@@ -33,7 +33,7 @@ import CorporateTraining from './pages/CorporateTraining/CorporateTraining.jsx'
 import TermsConditions from './pages/TermsConditions/TermsConditions.jsx';
 
 // Isolated Co-Branded Test Review Pages (Operating Media × Groww Mutual Fund)
-import TestOnePage from './pages/TestPages/TestOnePage.jsx';
+import MasterclassPage from './pages/TestPages/MasterclassPage.jsx';
 import TestTwoPage from './pages/TestPages/TestTwoPage.jsx';
 import TestThreePage from './pages/TestPages/TestThreePage.jsx';
 import TestFourPage from './pages/TestPages/TestFourPage.jsx';
@@ -87,10 +87,10 @@ function App() {
         <Route path="/terms-and-conditions/" element={<TermsConditions />} />
 
         {/* Isolated & Noindexed Co-Branded Masterclass & Test Routes */}
-        <Route path="/ai-content-creation-and-marketing-masterclass/" element={<TestOnePage />} />
-        <Route path="/ai-content-creation-and-marketing-masterclass" element={<TestOnePage />} />
-        <Route path="/ai-content-creation-and-marketing-masterclass/notes/:noteId" element={<TestOnePage />} />
-        <Route path="/ai-content-creation-and-marketing-masterclass/notes/:noteId/" element={<TestOnePage />} />
+        <Route path="/ai-content-creation-and-marketing-masterclass/" element={<MasterclassPage />} />
+        <Route path="/ai-content-creation-and-marketing-masterclass" element={<MasterclassPage />} />
+        <Route path="/ai-content-creation-and-marketing-masterclass/notes/:noteId" element={<MasterclassPage />} />
+        <Route path="/ai-content-creation-and-marketing-masterclass/notes/:noteId/" element={<MasterclassPage />} />
         <Route path="/ai-content-creation-and-marketing/" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
         <Route path="/ai-content-creation-and-marketing" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
         <Route path="/test" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
