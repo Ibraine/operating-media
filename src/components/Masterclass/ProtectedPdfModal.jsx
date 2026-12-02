@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X, ZoomIn, ZoomOut, ShieldAlert, Lock } from 'lucide-react';
+import { X, ZoomIn, ZoomOut, ShieldAlert, Lock, FileSpreadsheet } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
+import * as XLSX from 'xlsx';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js';
 
@@ -10,6 +11,10 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
   const [numPages, setNumPages] = useState(0);
   const [scale, setScale] = useState(inline ? 1 : 1.25);
   const [error, setError] = useState('');
+  const [excelSheets, setExcelSheets] = useState([]);
+  const [activeSheetIdx, setActiveSheetIdx] = useState(0);
+
+  const isExcel = /\.(xlsx|xls|csv)$/i.test(note?.fileUrl || '');
 
   // Lock body scroll (modal mode only) & handle Escape / download-print shortcuts
   useEffect(() => {
@@ -46,13 +51,59 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
     }
   }, [note?.id, note?.fileUrl]);
 
-  // Load and render PDF pages to protected canvases
+  // Load and render PDF pages or Excel sheets
   useEffect(() => {
     if (!note?.fileUrl) return;
 
     let cancelled = false;
     let pdfDoc = null;
     let loadingTask = null;
+
+    if (isExcel) {
+      setNumPages(0);
+      setActiveSheetIdx(0);
+      if (containerRef.current) containerRef.current.innerHTML = '';
+
+      const loadExcel = async () => {
+        setError('');
+        try {
+          const response = await fetch(encodeURI(note.fileUrl));
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const arrayBuffer = await response.arrayBuffer();
+          if (cancelled) return;
+
+          const workbook = XLSX.read(arrayBuffer, { type: 'array' });
+          const parsedSheets = workbook.SheetNames.map((sheetName) => {
+            const sheet = workbook.Sheets[sheetName];
+            const rawRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+            const nonEmptyRows = rawRows.filter(
+              (row) => Array.isArray(row) && row.some((cell) => String(cell).trim() !== '')
+            );
+            return {
+              name: sheetName,
+              rows: nonEmptyRows,
+            };
+          });
+
+          if (!cancelled) {
+            setExcelSheets(parsedSheets);
+          }
+        } catch (err) {
+          if (!cancelled) {
+            setExcelSheets([]);
+            setError('Unable to load protected spreadsheet. Please try again.');
+            console.error(err);
+          }
+        }
+      };
+
+      loadExcel();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    setExcelSheets([]);
 
     const renderPdf = async () => {
       setError('');
@@ -141,9 +192,14 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
         // Ignore cleanup errors if unmounted mid-load
       }
     };
-  }, [note, scale, inline]);
+  }, [note, scale, inline, isExcel]);
 
   if (!note) return null;
+
+  const activeSheet = excelSheets[activeSheetIdx] || null;
+  const activeHeaderRow = activeSheet?.rows?.[0] || [];
+  const activeBodyRows = activeSheet?.rows?.slice(1) || [];
+  const maxCols = activeSheet?.rows?.reduce((max, row) => Math.max(max, row.length), 0) || 0;
 
   return (
     <div
@@ -171,14 +227,16 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
                 : 'bg-[#ECAB00]/15 border border-[#ECAB00]/30 text-[#ECAB00]'
             }`}
           >
-            <Lock className="w-4 h-4" />
+            {isExcel ? <FileSpreadsheet className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
           </div>
           <div className="min-w-0">
             <h3 className={`text-sm sm:text-base font-black truncate ${inline ? 'text-[#0f172a]' : 'text-white'}`}>
               {note.title}
             </h3>
             <p className={`text-xs ${inline ? 'text-gray-500' : 'text-gray-400'}`}>
-              Protected View Only {numPages > 0 ? `• ${numPages} Pages` : ''} • Download &amp; Print Disabled
+              {isExcel
+                ? `Protected Excel View${excelSheets.length > 0 ? ` • ${excelSheets.length} Sheet${excelSheets.length > 1 ? 's' : ''}` : ''}${activeSheet ? ` • ${activeSheet.rows.length} Rows` : ''} • Download & Print Disabled`
+                : `Protected View Only ${numPages > 0 ? `• ${numPages} Pages` : ''} • Download & Print Disabled`}
             </p>
           </div>
         </div>
@@ -261,9 +319,74 @@ const ProtectedPdfModal = ({ note, onClose, inline = false }) => {
           </div>
         )}
 
+        {isExcel && activeSheet && !error && (
+          <div className={`${inline ? 'w-[92%] sm:w-[88%]' : 'max-w-5xl'} mx-auto rounded-2xl bg-white border border-gray-200 shadow-lg overflow-hidden`}>
+            {excelSheets.length > 1 && (
+              <div className="flex items-center gap-2 px-4 py-2.5 bg-[#fcfaf2] border-b border-gray-200 overflow-x-auto no-scrollbar">
+                {excelSheets.map((sheet, idx) => (
+                  <button
+                    key={sheet.name}
+                    type="button"
+                    onClick={() => setActiveSheetIdx(idx)}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                      idx === activeSheetIdx
+                        ? 'bg-[#0f172a] text-white shadow-xs'
+                        : 'bg-white text-[#0f172a] border border-gray-200 hover:border-[#ECAB00]'
+                    }`}
+                  >
+                    {sheet.name}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="overflow-auto no-scrollbar max-h-[65vh]">
+              <table
+                className="w-full border-collapse text-left"
+                style={{ fontSize: `${Math.round(13 * Math.min(Math.max(scale, 0.8), 1.6))}px` }}
+              >
+                {activeHeaderRow.length > 0 && (
+                  <thead className="sticky top-0 z-10 bg-[#0f172a] text-white">
+                    <tr>
+                      <th className="px-3 py-2.5 text-center font-bold border-b border-r border-white/15 w-10 text-gray-400">
+                        #
+                      </th>
+                      {Array.from({ length: maxCols }).map((_, colIdx) => (
+                        <th
+                          key={colIdx}
+                          className="px-3.5 py-2.5 font-bold border-b border-r border-white/15 whitespace-nowrap"
+                        >
+                          {String(activeHeaderRow[colIdx] ?? '')}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                )}
+                <tbody>
+                  {activeBodyRows.map((row, rowIdx) => (
+                    <tr key={rowIdx} className="even:bg-slate-50/80 hover:bg-[#fcfaf2] transition-colors">
+                      <td className="px-3 py-2 text-center font-bold text-gray-400 bg-slate-100/80 border-b border-r border-gray-200 select-none">
+                        {rowIdx + 1}
+                      </td>
+                      {Array.from({ length: maxCols }).map((__, colIdx) => (
+                        <td
+                          key={colIdx}
+                          className="px-3.5 py-2 text-gray-800 border-b border-r border-gray-200 align-top min-w-[120px] max-w-[360px] break-words"
+                        >
+                          {String(row[colIdx] ?? '')}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
         <div
           ref={containerRef}
-          className={`${inline ? 'w-full' : 'max-w-4xl'} mx-auto`}
+          className={`${inline ? 'w-full' : 'max-w-4xl'} mx-auto ${isExcel ? 'hidden' : ''}`}
         />
       </div>
     </div>

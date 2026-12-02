@@ -1,12 +1,18 @@
 import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import TestHeader from './TestHeader';
-import TestFooter from './TestFooter';
+import MasterclassHeader from './MasterclassHeader';
+import MasterclassFooter from './MasterclassFooter';
+import ReviewPromptModal from './ReviewPromptModal';
 
-const TestLayout = ({ children, title = 'Operating Media × Groww Mutual Fund' }) => {
+const MasterclassLayout = ({
+  children,
+  title = 'Operating Media × Groww Mutual Fund',
+  navLabel,
+  homeTo,
+}) => {
   const fullTitle = `${title} | Operating Media × Groww MF`;
 
-  // Enforce dynamic noindex, nofollow for all test routes
+  // Enforce dynamic noindex, nofollow for all masterclass routes
   useEffect(() => {
     let metaRobots = document.querySelector('meta[name="robots"]');
     let created = false;
@@ -39,11 +45,12 @@ const TestLayout = ({ children, title = 'Operating Media × Groww Mutual Fund' }
         <meta name="robots" content="noindex, nofollow" />
         <meta name="googlebot" content="noindex, nofollow" />
       </Helmet>
-      <TestHeader />
+      <MasterclassHeader navLabel={navLabel || title} homeTo={homeTo} />
       <main className="flex-grow">{children}</main>
-      <TestFooter />
+      <MasterclassFooter />
+      <ReviewPromptModal />
     </div>
   );
 };
 
-export default TestLayout;
+export default MasterclassLayout;

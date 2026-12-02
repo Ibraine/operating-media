@@ -1,12 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Globe } from 'lucide-react';
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
-
-const MASTERCLASS_LINKS = [
-  { label: 'AI Content & Marketing', to: '/ai-content-creation-and-marketing-masterclass/' },
-];
 
 const SOCIAL_LINKS = [
   { name: 'Facebook', href: 'https://www.facebook.com/operatingmedia/', Icon: FaFacebookF },
@@ -16,15 +11,15 @@ const SOCIAL_LINKS = [
   { name: 'YouTube', href: 'https://www.youtube.com/@operatingmedia', Icon: FaYoutube },
 ];
 
-const TestFooter = () => {
+const MasterclassFooter = () => {
   return (
     <footer className="bg-[#0f172a] text-white font-['Satoshi',sans-serif] border-t border-white/10">
       <div className="h-1 bg-gradient-to-r from-[#ECAB00] via-[#00D09C] to-[#2563eb]" />
 
       <div className="max-w-[1400px] mx-auto px-6 lg:px-14 py-12 sm:py-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
           {/* Column 1: Who We Are + operatingmedia.com */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="space-y-4">
             <div className="inline-flex items-center gap-4 bg-white px-5 py-3 rounded-2xl shadow-sm">
               <img
                 src="/images/OM-logo.png"
@@ -59,27 +54,8 @@ const TestFooter = () => {
             </a>
           </div>
 
-          {/* Column 2: Masterclass List */}
-          <div className="md:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#ECAB00] mb-4">
-              Masterclasses
-            </h3>
-            <ul className="space-y-2.5">
-              {MASTERCLASS_LINKS.map((item) => (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    className="inline-flex items-center text-sm font-semibold text-gray-300 hover:text-white transition-colors"
-                  >
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: Review Us On Google */}
-          <div className="md:col-span-2 flex flex-col items-center text-center space-y-4">
+          {/* Column 2: Review Us On Google */}
+          <div className="flex flex-col items-start md:items-center md:text-center space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#ECAB00]">
               Review Us On :
             </h3>
@@ -98,12 +74,12 @@ const TestFooter = () => {
             </a>
           </div>
 
-          {/* Column 4: Connect With Operating Media (Social Links) */}
-          <div className="md:col-span-3 space-y-4">
+          {/* Column 3: Connect With Operating Media (Social Links) */}
+          <div className="flex flex-col items-start md:items-end md:text-right space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#ECAB00]">
               Connect With Us
             </h3>
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center md:justify-end gap-2.5">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.name}
@@ -135,4 +111,4 @@ const TestFooter = () => {
   );
 };
 
-export default TestFooter;
+export default MasterclassFooter;
