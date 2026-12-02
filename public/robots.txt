@@ -1,10 +1,8 @@
 User-agent: *
 Disallow: /ai-content-creation-and-marketing
-Disallow: /test
-Disallow: /test-1
-Disallow: /test-2
-Disallow: /test-3
-Disallow: /test-4
+Disallow: /ai-search-and-digital-discovery
+Disallow: /artificial-intelligence-for-business
+Disallow: /lead-generation-and-digital-marketing
 Allow: /
 
 # Sitemap
