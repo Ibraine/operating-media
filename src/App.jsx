@@ -32,26 +32,33 @@ import SearchEngineOptimization from './pages/SearchEngineOptimization/SearchEng
 import CorporateTraining from './pages/CorporateTraining/CorporateTraining.jsx'
 import TermsConditions from './pages/TermsConditions/TermsConditions.jsx';
 
-// Isolated Co-Branded Test Review Pages (Operating Media × Groww Mutual Fund)
-import MasterclassPage from './pages/TestPages/MasterclassPage.jsx';
-import TestTwoPage from './pages/TestPages/TestTwoPage.jsx';
-import TestThreePage from './pages/TestPages/TestThreePage.jsx';
-import TestFourPage from './pages/TestPages/TestFourPage.jsx';
+// Isolated Co-Branded Masterclass Pages (Operating Media × Groww Mutual Fund)
+import MasterclassPage from './pages/Masterclass/MasterclassPage.jsx';
 
 
 
+
+const MASTERCLASS_ROUTE_PREFIXES = [
+  '/ai-content-creation-and-marketing',
+  '/ai-search-and-digital-discovery',
+  '/ai-search-&-digital_discovery',
+  '/artificial-intelligence-for-business',
+  '/artificial_intelligence-for-business',
+  '/lead-generation-and-digital-marketing',
+  '/lead-generation-digital_marketing',
+];
 
 function App() {
   const location = useLocation();
-  const isTestRoute =
-    location.pathname.startsWith('/test') ||
-    location.pathname.startsWith('/ai-content-creation-and-marketing');
+  const isMasterclassRoute = MASTERCLASS_ROUTE_PREFIXES.some((prefix) =>
+    location.pathname.startsWith(prefix)
+  );
 
   return (
     <div className="min-h-screen">
       <ScrollToTop />
       {/* <TopHeader/> */}
-      {!isTestRoute && <Navbar />}
+      {!isMasterclassRoute && <Navbar />}
       <Routes>
         <Route path="/" element={<Homepage />} />
 
@@ -86,32 +93,70 @@ function App() {
         <Route path="/corporate-training/" element={<CorporateTraining />} />
         <Route path="/terms-and-conditions/" element={<TermsConditions />} />
 
-        {/* Isolated & Noindexed Co-Branded Masterclass & Test Routes */}
-        <Route path="/ai-content-creation-and-marketing-masterclass/" element={<MasterclassPage />} />
-        <Route path="/ai-content-creation-and-marketing-masterclass" element={<MasterclassPage />} />
-        <Route path="/ai-content-creation-and-marketing-masterclass/notes/:noteId" element={<MasterclassPage />} />
-        <Route path="/ai-content-creation-and-marketing-masterclass/notes/:noteId/" element={<MasterclassPage />} />
+        {/* Isolated & Noindexed Co-Branded Masterclass Routes */}
+        <Route
+          path="/ai-content-creation-and-marketing-masterclass/"
+          element={<MasterclassPage key="ai-content-creation-and-marketing-masterclass" courseSlug="ai-content-creation-and-marketing-masterclass" />}
+        />
+        <Route
+          path="/ai-content-creation-and-marketing-masterclass"
+          element={<MasterclassPage key="ai-content-creation-and-marketing-masterclass" courseSlug="ai-content-creation-and-marketing-masterclass" />}
+        />
+        <Route
+          path="/ai-content-creation-and-marketing-masterclass/notes/:noteId"
+          element={<MasterclassPage key="ai-content-creation-and-marketing-masterclass" courseSlug="ai-content-creation-and-marketing-masterclass" />}
+        />
+        <Route
+          path="/ai-content-creation-and-marketing-masterclass/notes/:noteId/"
+          element={<MasterclassPage key="ai-content-creation-and-marketing-masterclass" courseSlug="ai-content-creation-and-marketing-masterclass" />}
+        />
         <Route path="/ai-content-creation-and-marketing/" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
         <Route path="/ai-content-creation-and-marketing" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
-        <Route path="/test" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
-        <Route path="/test/" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
-        <Route path="/test-1" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
-        <Route path="/test-1/" element={<Navigate to="/ai-content-creation-and-marketing-masterclass/" replace />} />
-        <Route path="/test-2" element={<TestTwoPage />} />
-        <Route path="/test-2/" element={<TestTwoPage />} />
-        <Route path="/test-3" element={<TestThreePage />} />
-        <Route path="/test-3/" element={<TestThreePage />} />
-        <Route path="/test-4" element={<TestFourPage />} />
-        <Route path="/test-4/" element={<TestFourPage />} />
+
+        {/* Course 2: AI Search & Digital Discovery */}
+        <Route
+          path="/ai-search-and-digital-discovery/"
+          element={<MasterclassPage key="ai-search-and-digital-discovery" courseSlug="ai-search-and-digital-discovery" />}
+        />
+        <Route
+          path="/ai-search-and-digital-discovery"
+          element={<MasterclassPage key="ai-search-and-digital-discovery" courseSlug="ai-search-and-digital-discovery" />}
+        />
+        <Route path="/ai-search-&-digital_discovery" element={<Navigate to="/ai-search-and-digital-discovery/" replace />} />
+        <Route path="/ai-search-&-digital_discovery/" element={<Navigate to="/ai-search-and-digital-discovery/" replace />} />
+
+        {/* Course 3: Artificial Intelligence for Business */}
+        <Route
+          path="/artificial-intelligence-for-business/"
+          element={<MasterclassPage key="artificial-intelligence-for-business" courseSlug="artificial-intelligence-for-business" />}
+        />
+        <Route
+          path="/artificial-intelligence-for-business"
+          element={<MasterclassPage key="artificial-intelligence-for-business" courseSlug="artificial-intelligence-for-business" />}
+        />
+        <Route path="/artificial_intelligence-for-business" element={<Navigate to="/artificial-intelligence-for-business/" replace />} />
+        <Route path="/artificial_intelligence-for-business/" element={<Navigate to="/artificial-intelligence-for-business/" replace />} />
+
+        {/* Course 4: Lead Generation & Digital Marketing */}
+        <Route
+          path="/lead-generation-and-digital-marketing/"
+          element={<MasterclassPage key="lead-generation-and-digital-marketing" courseSlug="lead-generation-and-digital-marketing" />}
+        />
+        <Route
+          path="/lead-generation-and-digital-marketing"
+          element={<MasterclassPage key="lead-generation-and-digital-marketing" courseSlug="lead-generation-and-digital-marketing" />}
+        />
+        <Route path="/lead-generation-digital_marketing" element={<Navigate to="/lead-generation-and-digital-marketing/" replace />} />
+        <Route path="/lead-generation-digital_marketing/" element={<Navigate to="/lead-generation-and-digital-marketing/" replace />} />
 
         {/* Redirects for legacy location URLs */}
         <Route path="/digital-marketing-courses-in-:slug/" element={<Navigate to="/courses/masters-program-in-digital-marketing/" replace />} />
         <Route path="/digital-marketing-courses-in-:slug" element={<Navigate to="/courses/masters-program-in-digital-marketing/" replace />} />
 
       </Routes>
-      {!isTestRoute && <Footer />}
-      {!isTestRoute && <FloatingButtons />}
-      {!isTestRoute && <BrochureModal />}
+      {!isMasterclassRoute && <Footer />}
+      {!isMasterclassRoute && <FloatingButtons />}
+      {!isMasterclassRoute && <BrochureModal />}
     </div>
   );
 }

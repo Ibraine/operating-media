@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import TestLayout from '../../components/TestShared/TestLayout';
-import ProtectedPdfModal from '../../components/TestShared/ProtectedPdfModal';
+import MasterclassLayout from '../../components/Masterclass/MasterclassLayout';
+import ProtectedPdfModal from '../../components/Masterclass/ProtectedPdfModal';
 import {
   ArrowRight,
   Video,
@@ -12,10 +12,8 @@ import {
   BookOpen,
 } from 'lucide-react';
 import {
-  MASTERCLASS_HERO,
-  MASTERCLASS_HERO_FLOATERS,
-  MASTERCLASS_NOTES,
-  MASTERCLASS_NOTES_SECTION,
+  COURSES_BY_SLUG,
+  DEFAULT_COURSE_SLUG,
 } from './masterclassData';
 
 const MotionDiv = motion.div;
@@ -41,17 +39,20 @@ function FadeUp({ children, delay = 0, className = '' }) {
   );
 }
 
-const MasterclassPage = () => {
+const MasterclassPage = ({ courseSlug = DEFAULT_COURSE_SLUG }) => {
   const { noteId } = useParams();
+  const course = COURSES_BY_SLUG[courseSlug] || COURSES_BY_SLUG[DEFAULT_COURSE_SLUG];
+  const { hero, floaters, notesSection, notes } = course;
+
   const [selectedNoteId, setSelectedNoteId] = useState(
-    () => noteId || MASTERCLASS_NOTES[0]?.id || null
+    () => noteId || notes[0]?.id || null
   );
   const activeNote = selectedNoteId
-    ? MASTERCLASS_NOTES.find((item) => item.id === selectedNoteId) || null
+    ? notes.find((item) => item.id === selectedNoteId) || notes[0] || null
     : null;
   const otherNotes = activeNote
-    ? MASTERCLASS_NOTES.filter((item) => item.id !== activeNote.id)
-    : MASTERCLASS_NOTES;
+    ? notes.filter((item) => item.id !== activeNote.id)
+    : notes;
 
   const handleOpenNote = (note) => {
     setSelectedNoteId(note.id);
@@ -69,7 +70,7 @@ const MasterclassPage = () => {
 
   const handleFloaterAction = (floater) => {
     if (floater.noteId) {
-      const targetNote = MASTERCLASS_NOTES.find((item) => item.id === floater.noteId);
+      const targetNote = notes.find((item) => item.id === floater.noteId);
       if (targetNote) handleOpenNote(targetNote);
       return;
     }
@@ -79,7 +80,7 @@ const MasterclassPage = () => {
   };
 
   return (
-    <TestLayout title={MASTERCLASS_HERO.pageTitle}>
+    <MasterclassLayout title={hero.pageTitle} navLabel={course.navLabel} homeTo={course.basePath}>
       {/* ===================== 01. HERO — THE FIRST IMPRESSION ===================== */}
       <section
         id="overview"
@@ -101,14 +102,14 @@ const MasterclassPage = () => {
                 <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-ping absolute" />
                 <span className="w-2 h-2 rounded-full bg-[#2563eb] relative z-10" />
                 <span className="font-bold text-[11px] md:text-xs text-[#2563eb] uppercase tracking-[0.16em]">
-                  {MASTERCLASS_HERO.badge}
+                  {hero.badge}
                 </span>
               </div>
 
               <h1 className="font-['Satoshi',sans-serif] font-black text-[34px] md:text-[44px] lg:text-[54px] text-[#0f172a] leading-[1.08] tracking-tight">
-                {MASTERCLASS_HERO.headingPrefix}{' '}
+                {hero.headingPrefix}{' '}
                 <span className="relative inline-block text-[#ECAB00]">
-                  {MASTERCLASS_HERO.headingHighlight}
+                  {hero.headingHighlight}
                   <svg
                     className="absolute w-full h-[10px] -bottom-1 left-0 text-[#ECAB00]/35 -z-10"
                     viewBox="0 0 100 10"
@@ -120,11 +121,11 @@ const MasterclassPage = () => {
               </h1>
 
               <p className="mt-5 text-[16px] md:text-[18px] text-gray-600 font-medium leading-relaxed max-w-xl">
-                {MASTERCLASS_HERO.description}
+                {hero.description}
               </p>
 
               <p className="mt-4 text-xs sm:text-sm font-semibold text-gray-500">
-                {MASTERCLASS_HERO.audience}
+                {hero.audience}
               </p>
             </MotionDiv>
 
@@ -144,15 +145,15 @@ const MasterclassPage = () => {
                 {/* Center Hero Image */}
                 <div className="relative z-10 w-[260px] sm:w-[320px] md:w-[340px] rounded-3xl overflow-hidden shadow-[0_25px_55px_-15px_rgba(15,23,42,0.28)] bg-white">
                   <img
-                    src={MASTERCLASS_HERO.image}
-                    alt={MASTERCLASS_HERO.imageAlt}
+                    src={hero.image}
+                    alt={hero.imageAlt}
                     className="w-full h-auto object-cover"
                   />
                 </div>
 
                 {/* Desktop Floating Pop-Ups Flowing Around Center Image */}
                 <div className="hidden md:block">
-                  {MASTERCLASS_HERO_FLOATERS.map((floater) => {
+                  {floaters.map((floater) => {
                     const IconComp = floater.iconName ? FLOATER_ICONS[floater.iconName] : null;
                     return (
                       <MotionDiv
@@ -255,7 +256,7 @@ const MasterclassPage = () => {
 
                 {/* Mobile Fallback Chips Grid Below Center Image */}
                 <div className="md:hidden relative z-20 grid grid-cols-2 gap-2.5 w-full mt-5">
-                  {MASTERCLASS_HERO_FLOATERS.map((floater) => (
+                  {floaters.map((floater) => (
                     <button
                       key={floater.id}
                       type="button"
@@ -280,10 +281,10 @@ const MasterclassPage = () => {
                   </div>
                   <div>
                     <h2 className="font-['Satoshi',sans-serif] text-xl sm:text-2xl font-black text-[#0f172a] leading-tight">
-                      {MASTERCLASS_NOTES_SECTION.heading}
+                      {notesSection.heading}
                     </h2>
                     <p className="text-sm sm:text-base text-gray-600 mt-0.5">
-                      {MASTERCLASS_NOTES_SECTION.subtitle}
+                      {notesSection.subtitle}
                     </p>
                   </div>
                 </div>
@@ -308,7 +309,7 @@ const MasterclassPage = () => {
                         </p>
                       </div>
                       <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-[#0f172a] group-hover:text-[#b45309] pt-3 border-t border-gray-200/80">
-                        <span>{MASTERCLASS_NOTES_SECTION.ctaLabel}</span>
+                        <span>{notesSection.ctaLabel}</span>
                         <ArrowRight className="w-4 h-4 text-[#00D09C] group-hover:translate-x-1 transition-transform" />
                       </div>
                     </button>
@@ -325,7 +326,7 @@ const MasterclassPage = () => {
           </div>
         </div>
       </section>
-    </TestLayout>
+    </MasterclassLayout>
   );
 };
 
