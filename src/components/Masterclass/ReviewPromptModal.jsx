@@ -16,11 +16,13 @@ const ReviewPromptModal = () => {
       // Ignore storage access errors in restricted environments
     }
 
+    const mountedAt = Date.now();
     const timer = setTimeout(() => {
       setIsOpen(true);
     }, 20000);
 
     const handleMouseLeave = (e) => {
+      if (Date.now() - mountedAt < 20000) return;
       if (e.clientY <= 0) {
         try {
           if (sessionStorage.getItem(STORAGE_KEY) === '1') return;
